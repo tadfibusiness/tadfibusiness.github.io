@@ -5,7 +5,7 @@ document.querySelectorAll("[data-lang]").forEach(function(b){b.setAttribute("ari
 if(save){try{localStorage.setItem("lang",l)}catch(e){}}}
 var s;try{s=localStorage.getItem("lang")}catch(e){}
 var q=new URLSearchParams(location.search).get("lang");
-set(q||s||(navigator.language||"fr").slice(0,2),false);
+set(q||s||(navigator.language||"fr").slice(0,2),!!q);
 document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){set(b.dataset.lang,true)})});
 var p=document.querySelector("[data-until]");
 if(p&&Date.now()>Date.parse(p.dataset.until)){p.hidden=true}
